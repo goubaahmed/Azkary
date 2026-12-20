@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- ==================== إعدادات الصفحة والروابط ==================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أذكاري</title>
+
+  <!-- خطوط جوجل -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=El+Messiri:wght@400;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- مكتبة الأيقونات FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- أيقونات التطبيق وملف التنسيق و PWA -->
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#064e3b">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== 1. الشريط العلوي (Navbar) ==================== -->
+  <header class="navbar">
+    <div class="nav-container">
+      
+      <!-- اللوجو واسم التطبيق -->
+      <div class="brand">
+        <img src="img/icon1.png" alt="أذكاري" class="logo-img">
+        <h1>أذكاري</h1>
+      </div>
+      
+                  <!-- البرجر ايكون -->  
+      <button id="menuToggleBtn" class="icon-btn burger-btn" title="القائمة">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<div id="navMenu" class="nav-menu">
+  <nav class="tabs">
+            <button class="tab active" data-tab="أذكار الصباح">
+          <img src="img/icon5.png" alt="الصباح" class="tab-icon">
+          <span>أذكار الصباح</span>
+        </button>
+        <button class="tab" data-tab="أذكار المساء">
+          <img src="img/icon2.png" alt="المساء" class="tab-icon">
+          <span>أذكار المساء</span>
+        </button>
+        <button class="tab" data-tab="أذكار النوم"> 
+          <img src="img/icon3.png" alt="النوم" class="tab-icon">
+          <span>أذكار النوم</span>
+        </button>
+        <button class="tab" data-tab="المسبحة الحرة">
+          <img src="img/icon4.png" alt="المسبحة" class="tab-icon">
+          <span>المسبحة الحرة</span>
+        </button>
+        <button class="tab" data-tab="مواقيت الصلاة">
+          <i class="fa-solid fa-mosque" style="font-size: 1.1rem;"></i>
+          <span>مواقيت الصلاة</span>
+        </button>
+  </nav>
+
+      <div class="nav-actions">
+        <button id="devBtn" class="icon-btn" title="عن المطور"><i class="fa-solid fa-code"></i></button>
+        <button id="notifyBtn" class="icon-btn" title="تفعيل تذكير الأذكار"><i class="fa-solid fa-bell"></i></button>
+        <button id="installBtn" class="icon-btn" title="تثبيت التطبيق على الهاتف"><i class="fa-solid fa-mobile-screen-button"></i></button>
+        <button id="soundToggle" class="icon-btn" title="صوت النقرة"><i class="fa-solid fa-volume-high"></i></button>
+        <button id="fontIncrease" class="icon-btn" title="تكبير الخط">A+</button>
+        <button id="fontDecrease" class="icon-btn" title="تصغير الخط">A-</button>
+        <button id="themeToggle" class="icon-btn" title="الوضع الليلي"><i class="fa-solid fa-moon"></i></button>
+      </div>
+</div>
+
+      <!-- أزرار التحكم (المطور، التنبيهات، التثبيت، الصوت، الخط، الوضع الليلي) -->
+
+
+    </div>
+  </header>
+
+  <!-- ==================== 2. الحاوية الرئيسية (CSS Grid) ==================== -->
+  <main class="app-layout">
+    
+    <!-- ========== العمود الرئيسي: المحتوى التفاعلي ========== -->
+    <section class="content-area">
+      
+      <!-- قسم عرض الأذكار -->
+      <div id="azkarView">
+        
+        <!-- شريط البحث -->
+        <div class="search-box">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="searchInput" placeholder="ابحث في الأذكار...">
+        </div>
+
+        <!-- قائمة كروت الأذكار -->
+        <div id="azkarList" class="azkar-list">
+          
+          <!-- بطاقة ذكر تجريبية للتنسيق -->
+          <div class="zikr-card">
+            <div class="zikr-header">
+              <span class="zikr-badge">الذكر ١ من ٢٤</span>
+            </div>
+            
+            <p class="zikr-text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.</p>
+            
+            <div class="zikr-ref">
+              <i class="fa-solid fa-book-open"></i> رواه مسلم | فضل الذكر: لم يأت أحد بأفضل مما جاء به إلا أحد قال مثل ما قال أو زاد عليه.
+            </div>
+
+            <!-- فوتر البطاقة: أزرار التفاعل + العداد الدائري -->
+            <div class="zikr-footer">
+              <div class="zikr-actions">
+                <button class="action-btn audio-btn"><i class="fa-solid fa-play"></i> استماع</button>
+                <button class="action-btn card-btn"><i class="fa-regular fa-image"></i> تحميل كبطاقة</button>
+              </div>
+
+              <!-- زر العداد الدائري (SVG) -->
+              <button class="svg-counter-btn">
+                <svg class="progress-ring" width="64" height="64">
+                  <circle class="progress-ring-bg" cx="32" cy="32" r="28"></circle>
+                  <circle class="progress-ring-fill" cx="32" cy="32" r="28"></circle>
+                </svg>
+                <span class="counter-text">1 / 3</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- شاشة إتمام الأذكار والاحتفال -->
+        <div id="completionMessage" class="completion-message hidden">
+          <div class="confetti-container" id="confettiContainer"></div>
+          <i class="fa-solid fa-circle-check completion-icon"></i>
+          <h2 id="completionTitle">ما شاء الله! أتممت أذكارك</h2>
+          <p id="completionSubtitle">جعلها الله في ميزان حسناتك</p>
+          <button id="resetBtn" class="action-btn">إعادة الأذكار</button>
+        </div>
+
+      </div>
+
+      <!-- قسم المسبحة الحرة (مخفي مبدئياً) -->
+      <div id="tasbeehSection" class="tasbeeh-section hidden">
+        
+        <!-- إعدادات الذكر المخصص والهدف -->
+        <div class="tasbeeh-setup">
+          <input type="text" id="customZikrInput" placeholder="اكتب الذكر هنا (مثلاً: أستغفر الله العظيم)">
+          <div class="target-presets">
+            <button class="preset-btn active" data-target="33">33</button>
+            <button class="preset-btn" data-target="100">100</button>
+            <button class="preset-btn" data-target="1000">1000</button>
+          </div>
+        </div>
+
+        <!-- بطاقة العدّ التفاعلية -->
+        <div id="tasbeehTapArea" class="tasbeeh-card">
+          <p id="activeTasbeehText" class="tasbeeh-text">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ</p>
+          
+          <!-- الحلقة الدائرية الكبيرة للمسبحة -->
+          <div class="tasbeeh-ring-wrap">
+            <svg class="progress-ring" width="160" height="160">
+              <circle class="progress-ring-bg" cx="80" cy="80" r="70"></circle>
+              <circle id="tasbeehRingFill" class="progress-ring-fill" cx="80" cy="80" r="70"></circle>
+            </svg>
+            <div class="tasbeeh-count-info">
+              <span id="tasbeehCurrent">0</span> / <span id="tasbeehTarget">33</span>
+            </div>
+          </div>
+
+          <span class="tap-hint">اضغط في أي مكان داخل البطاقة أو زر المسطرة للعدّ</span>
+          <button id="resetTasbeehBtn" class="action-btn">تصفير العداد</button>
+        </div>
+
+      </div>
+
+      <!-- قسم مواقيت الصلاة والأذان (مخفي مبدئياً) -->
+      <div id="prayerSection" class="prayer-section hidden">
+        <div class="prayer-hero">
+          <p class="prayer-hero-label">الصلاة القادمة</p>
+          <h2 id="nextPrayerName">جاري التحميل...</h2>
+          <div id="nextPrayerCountdown" class="prayer-countdown">--:--:--</div>
+          <button id="testAzanBtn" class="action-btn azan-test-btn">
+            <i class="fa-solid fa-volume-high"></i> تجربة صوت الأذان
+          </button>
+        </div>
+
+        <div id="prayerGrid" class="prayer-grid">
+          <!-- البطاقات هتتولد بالـ JS هنا -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========== العمود الجانبي: لوحة الإحصائيات والمسبحة السريعة ========== -->
+    <aside class="dashboard-sidebar">
+      <div class="side-card stats-card">
+        <h3>إحصائيات اليوم</h3>
+        <div class="streak-box">🔥 <span id="streakDays">0</span> أيام متتالية</div>
+        
+        <div class="big-progress">
+          <span id="progressCount">0 / 24</span>
+          <small>ذكر مكتمل</small>
+        </div>
+
+        <div class="daily-progress-text">التقدم اليومي: <span id="progressPercent">0%</span></div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="weekly-chart">
+          <h4>التزامك هذا الأسبوع</h4>
+          <div class="weekly-bars" id="weeklyBars"></div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ==================== 3. مودال التعريف بالمبرمج ==================== -->
+  <div id="devModal" class="modal hidden">
+    <div class="modal-content dev-modal-card">
+      <button id="devModalClose" class="modal-close" title="إغلاق">&times;</button>
+
+      <div class="dev-modal-icon">
+        <i class="fa-solid fa-code"></i>
+      </div>
+
+      <h3>تطوير وتصميم</h3>
+      <p class="dev-modal-name"> رجب احمد رجب</p>
+      <p class="dev-modal-dua">اللهم تقبّل هذا العمل خالصاً لوجهك الكريم، ونسألكم الدعاء</p>
+
+      <div class="dev-socials">
+        <a href="https://www.instagram.com/gouba.11" target="_blank" title="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/ragab-a7med-60992034bE" target="_blank" title="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://wa.me/201014163105" target="_blank" title="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. الإشعارات العائمة وملف JS ==================== -->
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

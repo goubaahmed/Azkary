@@ -1,0 +1,27 @@
+{
+  "name": "أذكاري - أذكار اليوم ومواقيت الصلاة",
+  "short_name": "أذكاري",
+  "description": "تطبيق أذكار الصباح والمساء والنوم والمسبحة الحرة ومواقيت الصلاة والأذان",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "img/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
